@@ -1,9 +1,8 @@
-from bs4 import BeautifulSoup
 import requests
 import os
 import random
 import json
-from utils import update_readme
+from utils import as_blockquote, update_readme_section
 
 headers = {
     "Accept": "application/json",
@@ -44,7 +43,7 @@ for block in blocks:
             content += text["plain_text"]
 
 # Update README
-update_readme(id='quote', elements=content)
+update_readme_section("quote", as_blockquote(content))
 
 
 with open("data/quote.json", "w") as f:
