@@ -1,9 +1,7 @@
-from bs4 import BeautifulSoup
 import requests
 import os
 import random
 import json
-from utils import update_readme
 
 headers = {
     "Accept": "application/json",
@@ -42,10 +40,6 @@ for block in blocks:
     if block["type"] == "paragraph":
         for text in block["paragraph"]["rich_text"]:
             content += text["plain_text"]
-
-# Update README
-update_readme(id='quote', elements=content)
-
 
 with open("data/quote.json", "w") as f:
     f.write(json.dumps({"text": content, "title": quotes_title[random_quote_id]}))
