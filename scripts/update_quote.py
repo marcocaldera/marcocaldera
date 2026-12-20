@@ -2,7 +2,6 @@ import requests
 import os
 import random
 import json
-from utils import as_blockquote, update_readme_section
 
 headers = {
     "Accept": "application/json",
@@ -41,10 +40,6 @@ for block in blocks:
     if block["type"] == "paragraph":
         for text in block["paragraph"]["rich_text"]:
             content += text["plain_text"]
-
-# Update README
-update_readme_section("quote", as_blockquote(content))
-
 
 with open("data/quote.json", "w") as f:
     f.write(json.dumps({"text": content, "title": quotes_title[random_quote_id]}))
